@@ -1,0 +1,25 @@
+﻿
+CREATE TABLE Orders
+(
+    OrderID INT IDENTITY(1,1) PRIMARY KEY,
+    CustomerName NVARCHAR(100) NOT NULL,
+    OrderDate DATETIME2 NOT NULL DEFAULT GETDATE(),
+    Subtotal DECIMAL(10,2) NOT NULL,
+    GST DECIMAL(10,2) NOT NULL,
+    QST DECIMAL(10,2) NOT NULL,
+    Total DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE OrderItems
+(
+    OrderItemID INT IDENTITY(1,1) PRIMARY KEY,
+    OrderID INT NOT NULL,
+    ItemName NVARCHAR(100) NOT NULL,
+    Quantity INT NOT NULL,
+    UnitPrice DECIMAL(10,2) NOT NULL,
+    Amount DECIMAL(10,2) NOT NULL,
+
+    CONSTRAINT FK_OrderItems_Orders
+        FOREIGN KEY (OrderID)
+        REFERENCES Orders(OrderID)
+);
