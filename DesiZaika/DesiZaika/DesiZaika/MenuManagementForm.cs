@@ -12,61 +12,28 @@ namespace DesiZaika
     public partial class MenuManagementForm : Form
     {
         private List<FoodItem> foodItems = new List<FoodItem>();
+        private FoodItemRepository repository = new FoodItemRepository();
         public MenuManagementForm()
         {
             InitializeComponent();
-            LoadFoodItems();
-            DisplayFoodItems();
 
             cmbCategory.SelectedIndex = 0;
-        }
 
-        private void LoadFoodItems()
-        {
-            foodItems.Add(new FoodItem
+            try
             {
-                Id = 1,
-                Name = "Chicken Biryani",
-                Category = "Main Course",
-                Description = "Spiced chicken and rice",
-                Price = 14.99m
-            });
+                foodItems = repository.GetAllFoodItems();
+                DisplayFoodItems();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database connection failed: " + ex.Message);
 
-            foodItems.Add(new FoodItem
-            {
-                Id = 2,
-                Name = "Chicken Karahi",
-                Category = "Main Course",
-                Description = "Traditional chicken curry",
-                Price = 19.99m
-            });
-
-            foodItems.Add(new FoodItem
-            {
-                Id = 3,
-                Name = "Samosa",
-                Category = "Starter",
-                Description = "Crispy pastry with filling",
-                Price = 3.49m
-            });
-
-            foodItems.Add(new FoodItem
-            {
-                Id = 4,
-                Name = "Mango Lassi",
-                Category = "Beverage",
-                Description = "Mango yogurt drink",
-                Price = 5.99m
-            });
-
-            foodItems.Add(new FoodItem
-            {
-                Id = 5,
-                Name = "Gulab Jamun",
-                Category = "Dessert",
-                Description = "Traditional milk dumplings",
-                Price = 4.99m
-            });
+                btnAdd.Enabled = false;
+                btnUpdate.Enabled = false;
+                btnDelete.Enabled = false;
+                btnSearch.Enabled = false;
+                btnRefresh.Enabled = false;
+            }
         }
         private void DisplayFoodItems()
         {
@@ -89,22 +56,118 @@ namespace DesiZaika
 
         private void btnAdd_Click_1(object sender, EventArgs e)
         {
-            AddFoodForm addForm = new AddFoodForm();
+            AddFoodForm form = new AddFoodForm();
 
-            if (addForm.ShowDialog(this) == DialogResult.OK)
+            if (form.ShowDialog() == DialogResult.OK)
             {
-                FoodItem newItem = addForm.NewFoodItem;
-
-                newItem.Id = foodItems.Count == 0
-                    ? 1
-                    : foodItems.Max(item => item.Id) + 1;
-
-                foodItems.Add(newItem);
-
-                DisplayFoodItems();
-
-                MessageBox.Show("Food item added successfully!");
+                try
+                {
+                    repository.AddFoodItem(form.NewFoodItem);
+                    foodItems = repository.GetAllFoodItems();
+                    DisplayFoodItems();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to add food item: " + ex.Message);
+                }
             }
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (dgvFoodMenu.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a food item.");
+                return;
+            }
+
+            FoodItem item =
+                (FoodItem)dgvFoodMenu.SelectedRows[0].DataBoundItem;
+
+            AddFoodForm form = new AddFoodForm(item);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    FoodItem updatedItem = form.NewFoodItem;
+                    updatedItem.Id = item.Id;
+
+                    repository.UpdateFoodItem(updatedItem);
+                    foodItems = repository.GetAllFoodItems();
+                    DisplayFoodItems();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to update food item: " + ex.Message);
+                }
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dgvFoodMenu.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a food item.");
+                return;
+            }
+
+            FoodItem item =
+                (FoodItem)dgvFoodMenu.SelectedRows[0].DataBoundItem;
+
+            DialogResult result = MessageBox.Show(
+                "Do you want to delete " + item.Name + "?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    repository.DeleteFoodItem(item.Id);
+                    foodItems = repository.GetAllFoodItems();
+                    DisplayFoodItems();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to delete food item: " + ex.Message);
+                }
+            }
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string search = txtSearch.Text.Trim().ToLower();
+            string category = cmbCategory.Text;
+
+            var results = foodItems.Where(item =>
+                item.Name.ToLower().Contains(search) &&
+                (category == "All" || item.Category == category)
+            ).ToList();
+
+            dgvFoodMenu.DataSource = null;
+            dgvFoodMenu.DataSource = results;
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                txtSearch.Clear();
+                cmbCategory.SelectedIndex = 0;
+
+                foodItems = repository.GetAllFoodItems();
+                DisplayFoodItems();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to load food items: " + ex.Message);
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

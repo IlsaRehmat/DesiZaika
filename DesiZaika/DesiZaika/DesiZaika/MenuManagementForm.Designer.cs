@@ -44,6 +44,7 @@
             btnAdd = new Button();
             btnDelete = new Button();
             btnRefresh = new Button();
+            btnClear = new Button();
             headerPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvFoodMenu).BeginInit();
             SuspendLayout();
@@ -128,6 +129,7 @@
             btnSearch.TabIndex = 6;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
             // 
             // lblCategory
             // 
@@ -184,12 +186,13 @@
             btnUpdate.Cursor = Cursors.Hand;
             btnUpdate.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnUpdate.ForeColor = Color.White;
-            btnUpdate.Location = new Point(401, 864);
+            btnUpdate.Location = new Point(619, 864);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(304, 102);
+            btnUpdate.Size = new Size(278, 102);
             btnUpdate.TabIndex = 10;
             btnUpdate.Text = "Update Selected";
             btnUpdate.UseVisualStyleBackColor = false;
+            btnUpdate.Click += btnUpdate_Click;
             // 
             // btnAdd
             // 
@@ -197,9 +200,9 @@
             btnAdd.Cursor = Cursors.Hand;
             btnAdd.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnAdd.ForeColor = Color.White;
-            btnAdd.Location = new Point(25, 864);
+            btnAdd.Location = new Point(321, 864);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(298, 102);
+            btnAdd.Size = new Size(278, 102);
             btnAdd.TabIndex = 11;
             btnAdd.Text = "Add Food Item";
             btnAdd.UseVisualStyleBackColor = false;
@@ -211,12 +214,13 @@
             btnDelete.Cursor = Cursors.Hand;
             btnDelete.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDelete.ForeColor = Color.White;
-            btnDelete.Location = new Point(803, 864);
+            btnDelete.Location = new Point(913, 864);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(304, 102);
+            btnDelete.Size = new Size(276, 102);
             btnDelete.TabIndex = 12;
             btnDelete.Text = "Delete Selected";
             btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
             // 
             // btnRefresh
             // 
@@ -224,12 +228,27 @@
             btnRefresh.Cursor = Cursors.Hand;
             btnRefresh.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(1185, 864);
+            btnRefresh.Location = new Point(1209, 864);
             btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(301, 102);
+            btnRefresh.Size = new Size(277, 102);
             btnRefresh.TabIndex = 13;
             btnRefresh.Text = "Refresh";
             btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // btnClear
+            // 
+            btnClear.BackColor = Color.FromArgb(18, 62, 50);
+            btnClear.Cursor = Cursors.Hand;
+            btnClear.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnClear.ForeColor = Color.White;
+            btnClear.Location = new Point(25, 864);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(278, 102);
+            btnClear.TabIndex = 14;
+            btnClear.Text = "Back";
+            btnClear.UseVisualStyleBackColor = false;
+            btnClear.Click += btnClear_Click;
             // 
             // MenuManagementForm
             // 
@@ -237,6 +256,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 238);
             ClientSize = new Size(1510, 987);
+            Controls.Add(btnClear);
             Controls.Add(btnRefresh);
             Controls.Add(btnDelete);
             Controls.Add(btnAdd);
@@ -275,5 +295,6 @@
         private Button btnAdd;
         private Button btnDelete;
         private Button btnRefresh;
+        private Button btnClear;
     }
 }

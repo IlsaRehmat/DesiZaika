@@ -30,6 +30,7 @@
         {
             mainMenuStrip = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
+            exitToolStripMenuItem = new ToolStripMenuItem();
             foodMenuToolStripMenuItem = new ToolStripMenuItem();
             viewFoodItemsToolStripMenuItem = new ToolStripMenuItem();
             updateFoodItemToolStripMenuItem = new ToolStripMenuItem();
@@ -62,10 +63,18 @@
             // 
             // fileToolStripMenuItem
             // 
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { exitToolStripMenuItem });
             fileToolStripMenuItem.ForeColor = Color.White;
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(80, 44);
             fileToolStripMenuItem.Text = "&File";
+            // 
+            // exitToolStripMenuItem
+            // 
+            exitToolStripMenuItem.Name = "exitToolStripMenuItem";
+            exitToolStripMenuItem.Size = new Size(359, 48);
+            exitToolStripMenuItem.Text = "Exit";
+            exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
             // foodMenuToolStripMenuItem
             // 
@@ -78,32 +87,33 @@
             // viewFoodItemsToolStripMenuItem
             // 
             viewFoodItemsToolStripMenuItem.Name = "viewFoodItemsToolStripMenuItem";
-            viewFoodItemsToolStripMenuItem.Size = new Size(386, 48);
+            viewFoodItemsToolStripMenuItem.Size = new Size(388, 48);
             viewFoodItemsToolStripMenuItem.Text = "View Food Items";
+            viewFoodItemsToolStripMenuItem.Click += viewFoodItemsToolStripMenuItem_Click;
             // 
             // updateFoodItemToolStripMenuItem
             // 
             updateFoodItemToolStripMenuItem.Name = "updateFoodItemToolStripMenuItem";
-            updateFoodItemToolStripMenuItem.Size = new Size(386, 48);
+            updateFoodItemToolStripMenuItem.Size = new Size(388, 48);
             updateFoodItemToolStripMenuItem.Text = "Add Food Item";
             // 
             // updateFoodItemToolStripMenuItem1
             // 
             updateFoodItemToolStripMenuItem1.Name = "updateFoodItemToolStripMenuItem1";
-            updateFoodItemToolStripMenuItem1.Size = new Size(386, 48);
+            updateFoodItemToolStripMenuItem1.Size = new Size(388, 48);
             updateFoodItemToolStripMenuItem1.Text = "Update Food Item";
             // 
             // deleteFoodItemToolStripMenuItem
             // 
             deleteFoodItemToolStripMenuItem.Name = "deleteFoodItemToolStripMenuItem";
-            deleteFoodItemToolStripMenuItem.Size = new Size(386, 48);
+            deleteFoodItemToolStripMenuItem.Size = new Size(388, 48);
             deleteFoodItemToolStripMenuItem.Text = "Delete Food Item";
             // 
             // scarchFoodItemsToolStripMenuItem
             // 
             scarchFoodItemsToolStripMenuItem.Name = "scarchFoodItemsToolStripMenuItem";
-            scarchFoodItemsToolStripMenuItem.Size = new Size(386, 48);
-            scarchFoodItemsToolStripMenuItem.Text = "Scarch Food Items";
+            scarchFoodItemsToolStripMenuItem.Size = new Size(388, 48);
+            scarchFoodItemsToolStripMenuItem.Text = "Search Food Items";
             // 
             // customerOrdersToolStripMenuItem
             // 
@@ -111,6 +121,7 @@
             customerOrdersToolStripMenuItem.Name = "customerOrdersToolStripMenuItem";
             customerOrdersToolStripMenuItem.Size = new Size(254, 44);
             customerOrdersToolStripMenuItem.Text = "&Customer Orders";
+            customerOrdersToolStripMenuItem.Click += customerOrdersToolStripMenuItem_Click;
             // 
             // orderHistoryToolStripMenuItem
             // 
@@ -118,6 +129,7 @@
             orderHistoryToolStripMenuItem.Name = "orderHistoryToolStripMenuItem";
             orderHistoryToolStripMenuItem.Size = new Size(210, 44);
             orderHistoryToolStripMenuItem.Text = "&Order History";
+            orderHistoryToolStripMenuItem.Click += orderHistoryToolStripMenuItem_Click;
             // 
             // reportsToolStripMenuItem
             // 
@@ -132,7 +144,7 @@
             lblRestaurantName.BackColor = Color.Transparent;
             lblRestaurantName.Font = new Font("Georgia", 48F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblRestaurantName.ForeColor = Color.FromArgb(18, 62, 50);
-            lblRestaurantName.Location = new Point(374, 176);
+            lblRestaurantName.Location = new Point(370, 184);
             lblRestaurantName.Name = "lblRestaurantName";
             lblRestaurantName.Size = new Size(658, 146);
             lblRestaurantName.TabIndex = 1;
@@ -144,7 +156,7 @@
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Georgia", 16.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSubtitle.ForeColor = Color.FromArgb(154, 123, 67);
-            lblSubtitle.Location = new Point(430, 346);
+            lblSubtitle.Location = new Point(430, 364);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(552, 49);
             lblSubtitle.TabIndex = 2;
@@ -212,7 +224,7 @@
             AutoScaleDimensions = new SizeF(16F, 40F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 238);
-            ClientSize = new Size(1445, 871);
+            ClientSize = new Size(1445, 838);
             Controls.Add(btnOrderHistory);
             Controls.Add(btnCustomerOrders);
             Controls.Add(btnFoodMenu);
@@ -251,5 +263,6 @@
         private Button btnFoodMenu;
         private Button btnCustomerOrders;
         private Button btnOrderHistory;
+        private ToolStripMenuItem exitToolStripMenuItem;
     }
 }

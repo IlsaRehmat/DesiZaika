@@ -16,7 +16,18 @@ namespace DesiZaika
             InitializeComponent();
             cmbCategory.SelectedIndex = 0;
         }
-        
+        public AddFoodForm(FoodItem item) : this()
+        {
+            Text = "Desi Zaika — Update Food Item";
+            lblTitle.Text = "Update Food Item";
+            btnSave.Text = "Save Changes";
+
+            txtName.Text = item.Name;
+            cmbCategory.SelectedItem = item.Category;
+            nudPrice.Value = item.Price;
+            txtDescription.Text = item.Description;
+        }
+
         private void btnSave_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtName.Text))

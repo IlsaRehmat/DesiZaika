@@ -55,7 +55,7 @@
             headerPanel.ForeColor = Color.White;
             headerPanel.Location = new Point(0, 0);
             headerPanel.Name = "headerPanel";
-            headerPanel.Size = new Size(854, 184);
+            headerPanel.Size = new Size(854, 170);
             headerPanel.TabIndex = 1;
             // 
             // lblDescription
@@ -64,7 +64,7 @@
             lblDescription.BackColor = Color.Transparent;
             lblDescription.Font = new Font("Segoe UI", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblDescription.ForeColor = Color.FromArgb(216, 183, 122);
-            lblDescription.Location = new Point(25, 111);
+            lblDescription.Location = new Point(25, 107);
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(521, 40);
             lblDescription.TabIndex = 1;
@@ -84,10 +84,11 @@
             // txtName
             // 
             txtName.Font = new Font("Segoe UI", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtName.Location = new Point(53, 275);
+            txtName.Location = new Point(53, 239);
+            txtName.Multiline = true;
             txtName.Name = "txtName";
             txtName.PlaceholderText = "e.g. Chicken Biryani";
-            txtName.Size = new Size(742, 46);
+            txtName.Size = new Size(742, 51);
             txtName.TabIndex = 5;
             // 
             // tlbl
@@ -96,7 +97,7 @@
             tlbl.BackColor = Color.Transparent;
             tlbl.Font = new Font("Segoe UI", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
             tlbl.ForeColor = Color.FromArgb(0, 64, 0);
-            tlbl.Location = new Point(53, 229);
+            tlbl.Location = new Point(53, 193);
             tlbl.Name = "tlbl";
             tlbl.Size = new Size(167, 40);
             tlbl.TabIndex = 4;
@@ -108,7 +109,7 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(0, 64, 0);
-            label1.Location = new Point(53, 365);
+            label1.Location = new Point(53, 329);
             label1.Name = "label1";
             label1.Size = new Size(133, 40);
             label1.TabIndex = 6;
@@ -120,7 +121,7 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(0, 64, 0);
-            label2.Location = new Point(53, 485);
+            label2.Location = new Point(53, 449);
             label2.Name = "label2";
             label2.Size = new Size(120, 40);
             label2.TabIndex = 8;
@@ -129,11 +130,11 @@
             // txtDescription
             // 
             txtDescription.Font = new Font("Segoe UI", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtDescription.Location = new Point(53, 652);
+            txtDescription.Location = new Point(53, 616);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
             txtDescription.PlaceholderText = "Enter a description off the dish...";
-            txtDescription.Size = new Size(742, 107);
+            txtDescription.Size = new Size(742, 57);
             txtDescription.TabIndex = 11;
             // 
             // label3
@@ -142,7 +143,7 @@
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI", 10.875F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.FromArgb(0, 64, 0);
-            label3.Location = new Point(53, 609);
+            label3.Location = new Point(53, 573);
             label3.Name = "label3";
             label3.Size = new Size(161, 40);
             label3.TabIndex = 10;
@@ -182,7 +183,7 @@
             cmbCategory.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbCategory.FormattingEnabled = true;
             cmbCategory.Items.AddRange(new object[] { "Starter", "Main Course", "Dessert", "Beverage" });
-            cmbCategory.Location = new Point(53, 408);
+            cmbCategory.Location = new Point(53, 372);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(742, 53);
             cmbCategory.TabIndex = 14;
@@ -190,12 +191,12 @@
             // nudPrice
             // 
             nudPrice.DecimalPlaces = 2;
-            nudPrice.Font = new Font("Segoe UI", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nudPrice.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             nudPrice.Increment = new decimal(new int[] { 50, 0, 0, 131072 });
-            nudPrice.Location = new Point(63, 528);
+            nudPrice.Location = new Point(53, 492);
             nudPrice.Maximum = new decimal(new int[] { 9999, 0, 0, 0 });
             nudPrice.Name = "nudPrice";
-            nudPrice.Size = new Size(732, 43);
+            nudPrice.Size = new Size(732, 50);
             nudPrice.TabIndex = 15;
             nudPrice.ThousandsSeparator = true;
             // 
