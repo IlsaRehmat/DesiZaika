@@ -5,24 +5,34 @@ namespace DesiZaika
     {
         private System.ComponentModel.IContainer components = null;
 
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Label lblCustomer;
-        private System.Windows.Forms.Label lblSubtotal;
-        private System.Windows.Forms.Label lblGST;
-        private System.Windows.Forms.Label lblQST;
-        private System.Windows.Forms.Label lblTotal;
+        private Label lblTitle;
+        private Label lblCustomer;
+        private Label lblFoodItem;
+        private Label lblQuantity;
+        private Label lblSubtotal;
+        private Label lblGST;
+        private Label lblQST;
+        private Label lblTotal;
 
-        private System.Windows.Forms.TextBox txtCustomer;
-        private System.Windows.Forms.TextBox txtSubtotal;
-        private System.Windows.Forms.TextBox txtGST;
-        private System.Windows.Forms.TextBox txtQST;
-        private System.Windows.Forms.TextBox txtTotal;
+        private TextBox txtCustomer;
+        private TextBox txtSubtotal;
+        private TextBox txtGST;
+        private TextBox txtQST;
+        private TextBox txtTotal;
 
-        private System.Windows.Forms.DataGridView dgvOrderItems;
+        private ComboBox cmbFoodItems;
+        private NumericUpDown nudQuantity;
 
-        private System.Windows.Forms.Button btnCalculate;
-        private System.Windows.Forms.Button btnReceipt;
-        private System.Windows.Forms.Button btnSave;
+        private DataGridView dgvOrderItems;
+
+        private Button btnAddItem;
+        private Button btnRemoveItem;
+        private Button btnCalculate;
+        private Button btnReceipt;
+        private Button btnSave;
+
+        private Panel headerPanel;
+        private Label lblDescription;
 
         protected override void Dispose(bool disposing)
         {
@@ -35,7 +45,12 @@ namespace DesiZaika
         private void InitializeComponent()
         {
             lblTitle = new Label();
+            lblDescription = new Label();
+            headerPanel = new Panel();
+
             lblCustomer = new Label();
+            lblFoodItem = new Label();
+            lblQuantity = new Label();
             lblSubtotal = new Label();
             lblGST = new Label();
             lblQST = new Label();
@@ -47,8 +62,13 @@ namespace DesiZaika
             txtQST = new TextBox();
             txtTotal = new TextBox();
 
+            cmbFoodItems = new ComboBox();
+            nudQuantity = new NumericUpDown();
+
             dgvOrderItems = new DataGridView();
 
+            btnAddItem = new Button();
+            btnRemoveItem = new Button();
             btnCalculate = new Button();
             btnReceipt = new Button();
             btnSave = new Button();
@@ -56,104 +76,219 @@ namespace DesiZaika
             ((System.ComponentModel.ISupportInitialize)
                 dgvOrderItems).BeginInit();
 
+            ((System.ComponentModel.ISupportInitialize)
+                nudQuantity).BeginInit();
+
             SuspendLayout();
 
             // Main form
             ClientSize = new Size(900, 650);
-            Text = "Desi Zaika - Billing System";
+            Text = "Desi Zaika - Customer Orders";
             StartPosition = FormStartPosition.CenterScreen;
-            BackColor = Color.WhiteSmoke;
+            BackColor = Color.FromArgb(247, 245, 238);
+            Font = new Font("Segoe UI", 10);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+
+            // Header panel
+            headerPanel.BackColor = Color.FromArgb(18, 62, 50);
+            headerPanel.Dock = DockStyle.Top;
+            headerPanel.Height = 85;
 
             // Heading
-            lblTitle.Text = "DESI ZAIKA - BILLING SYSTEM";
-            lblTitle.Font = new Font(
-                "Segoe UI", 20, FontStyle.Bold);
-            lblTitle.ForeColor = Color.DarkGreen;
+            lblTitle.Text = "Customer Orders && Billing";
+            lblTitle.Font = new Font("Georgia", 22);
+            lblTitle.ForeColor = Color.White;
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(215, 25);
+            lblTitle.Location = new Point(25, 10);
+
+            // Subtitle
+            lblDescription.Text =
+                "Create customer orders, calculate bills and generate receipts.";
+
+            lblDescription.ForeColor =
+                Color.FromArgb(216, 183, 122);
+
+            lblDescription.AutoSize = true;
+            lblDescription.Location = new Point(28, 52);
+
+            headerPanel.Controls.Add(lblTitle);
+            headerPanel.Controls.Add(lblDescription);
 
             // Customer name
             lblCustomer.Text = "Customer Name:";
-            lblCustomer.Location = new Point(40, 100);
+            lblCustomer.Location = new Point(40, 105);
             lblCustomer.AutoSize = true;
+            lblCustomer.ForeColor = Color.DarkGreen;
 
-            txtCustomer.Location = new Point(180, 95);
-            txtCustomer.Size = new Size(280, 27);
+            txtCustomer.Location = new Point(180, 100);
+            txtCustomer.Size = new Size(350, 27);
+            txtCustomer.MaxLength = 100;
+            txtCustomer.PlaceholderText = "Enter customer name";
+
+            // Food selection
+            lblFoodItem.Text = "Select Food Item:";
+            lblFoodItem.Location = new Point(40, 145);
+            lblFoodItem.AutoSize = true;
+            lblFoodItem.ForeColor = Color.DarkGreen;
+
+            cmbFoodItems.Location = new Point(40, 170);
+            cmbFoodItems.Size = new Size(340, 30);
+            cmbFoodItems.DropDownStyle =
+                ComboBoxStyle.DropDownList;
+
+            // Quantity
+            lblQuantity.Text = "Quantity:";
+            lblQuantity.Location = new Point(400, 145);
+            lblQuantity.AutoSize = true;
+            lblQuantity.ForeColor = Color.DarkGreen;
+
+            nudQuantity.Location = new Point(400, 170);
+            nudQuantity.Size = new Size(90, 30);
+            nudQuantity.Minimum = 1;
+            nudQuantity.Maximum = 100;
+            nudQuantity.Value = 1;
+
+            // Add item button
+            btnAddItem.Text = "Add Item";
+            btnAddItem.Location = new Point(510, 165);
+            btnAddItem.Size = new Size(150, 38);
+            btnAddItem.BackColor = Color.FromArgb(18, 62, 50);
+            btnAddItem.ForeColor = Color.White;
+            btnAddItem.FlatStyle = FlatStyle.Flat;
+            btnAddItem.Cursor = Cursors.Hand;
+
+            // Remove item button
+            btnRemoveItem.Text = "Remove Item";
+            btnRemoveItem.Location = new Point(680, 165);
+            btnRemoveItem.Size = new Size(170, 38);
+            btnRemoveItem.BackColor = Color.FromArgb(150, 63, 55);
+            btnRemoveItem.ForeColor = Color.White;
+            btnRemoveItem.FlatStyle = FlatStyle.Flat;
+            btnRemoveItem.Cursor = Cursors.Hand;
 
             // Order items table
-            dgvOrderItems.Location = new Point(40, 150);
-            dgvOrderItems.Size = new Size(810, 250);
+            dgvOrderItems.Location = new Point(40, 220);
+            dgvOrderItems.Size = new Size(810, 185);
             dgvOrderItems.BackgroundColor = Color.White;
             dgvOrderItems.AllowUserToAddRows = false;
+            dgvOrderItems.AllowUserToDeleteRows = false;
+            dgvOrderItems.ReadOnly = true;
+            dgvOrderItems.MultiSelect = false;
             dgvOrderItems.RowHeadersVisible = false;
+
+            dgvOrderItems.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
             dgvOrderItems.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvOrderItems.EnableHeadersVisualStyles = false;
+
+            dgvOrderItems.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(18, 62, 50);
+
+            dgvOrderItems.ColumnHeadersDefaultCellStyle.ForeColor =
+                Color.White;
+
+            dgvOrderItems.AlternatingRowsDefaultCellStyle.BackColor =
+                Color.FromArgb(237, 241, 233);
+
+            dgvOrderItems.ColumnHeadersHeight = 35;
 
             dgvOrderItems.Columns.Add("Item", "Food Item");
             dgvOrderItems.Columns.Add("Quantity", "Quantity");
             dgvOrderItems.Columns.Add("Price", "Unit Price");
             dgvOrderItems.Columns.Add("Amount", "Amount");
 
+            dgvOrderItems.Columns["Item"].FillWeight = 160;
+            dgvOrderItems.Columns["Quantity"].FillWeight = 70;
+
+            dgvOrderItems.Columns["Price"]
+                .DefaultCellStyle.Format = "F2";
+
+            dgvOrderItems.Columns["Amount"]
+                .DefaultCellStyle.Format = "F2";
+
             // Subtotal
-            lblSubtotal.Text = "Subtotal:";
-            lblSubtotal.Location = new Point(500, 425);
+            lblSubtotal.Text = "Subtotal ($):";
+            lblSubtotal.Location = new Point(520, 425);
             lblSubtotal.AutoSize = true;
 
-            txtSubtotal.Location = new Point(650, 420);
+            txtSubtotal.Location = new Point(680, 420);
+            txtSubtotal.Size = new Size(170, 27);
             txtSubtotal.ReadOnly = true;
 
             // GST
             lblGST.Text = "GST (5%):";
-            lblGST.Location = new Point(500, 460);
+            lblGST.Location = new Point(520, 460);
             lblGST.AutoSize = true;
 
-            txtGST.Location = new Point(650, 455);
+            txtGST.Location = new Point(680, 455);
+            txtGST.Size = new Size(170, 27);
             txtGST.ReadOnly = true;
 
             // QST
             lblQST.Text = "QST (9.975%):";
-            lblQST.Location = new Point(500, 495);
+            lblQST.Location = new Point(520, 495);
             lblQST.AutoSize = true;
 
-            txtQST.Location = new Point(650, 490);
+            txtQST.Location = new Point(680, 490);
+            txtQST.Size = new Size(170, 27);
             txtQST.ReadOnly = true;
 
-            // Total
-            lblTotal.Text = "Final Total:";
-            lblTotal.Location = new Point(500, 530);
+            // Final total
+            lblTotal.Text = "Final Total ($):";
+            lblTotal.Location = new Point(520, 530);
             lblTotal.AutoSize = true;
-            lblTotal.Font = new Font(
-                "Segoe UI", 11, FontStyle.Bold);
+            lblTotal.ForeColor = Color.DarkGreen;
+            lblTotal.Font = new Font("Segoe UI", 11, FontStyle.Bold);
 
-            txtTotal.Location = new Point(650, 525);
+            txtTotal.Location = new Point(680, 525);
+            txtTotal.Size = new Size(170, 30);
             txtTotal.ReadOnly = true;
-            txtTotal.Font = new Font(
-                "Segoe UI", 11, FontStyle.Bold);
+            txtTotal.Font = new Font("Segoe UI", 11, FontStyle.Bold);
 
             // Calculate button
             btnCalculate.Text = "Calculate Bill";
             btnCalculate.Location = new Point(40, 460);
             btnCalculate.Size = new Size(135, 45);
-            btnCalculate.BackColor = Color.DarkGreen;
+            btnCalculate.BackColor = Color.FromArgb(18, 62, 50);
             btnCalculate.ForeColor = Color.White;
-            btnCalculate.UseVisualStyleBackColor = false;
+            btnCalculate.FlatStyle = FlatStyle.Flat;
+            btnCalculate.Cursor = Cursors.Hand;
 
             // Receipt button
             btnReceipt.Text = "Generate Receipt";
+            btnReceipt.Font = new Font("Segoe UI", 9F);
             btnReceipt.Location = new Point(190, 460);
             btnReceipt.Size = new Size(135, 45);
+            btnReceipt.BackColor = Color.FromArgb(18, 62, 50);
+            btnReceipt.ForeColor = Color.White;
+            btnReceipt.FlatStyle = FlatStyle.Flat;
+            btnReceipt.Cursor = Cursors.Hand;
 
             // Save button
             btnSave.Text = "Save Order";
             btnSave.Location = new Point(340, 460);
             btnSave.Size = new Size(135, 45);
+            btnSave.BackColor = Color.FromArgb(18, 62, 50);
+            btnSave.ForeColor = Color.White;
+            btnSave.FlatStyle = FlatStyle.Flat;
+            btnSave.Cursor = Cursors.Hand;
 
             // Add controls
             Controls.AddRange(new Control[]
             {
-                lblTitle,
+                headerPanel,
                 lblCustomer,
                 txtCustomer,
+                lblFoodItem,
+                cmbFoodItems,
+                lblQuantity,
+                nudQuantity,
+                btnAddItem,
+                btnRemoveItem,
                 dgvOrderItems,
                 lblSubtotal,
                 txtSubtotal,
@@ -170,6 +305,9 @@ namespace DesiZaika
 
             ((System.ComponentModel.ISupportInitialize)
                 dgvOrderItems).EndInit();
+
+            ((System.ComponentModel.ISupportInitialize)
+                nudQuantity).EndInit();
 
             ResumeLayout(false);
             PerformLayout();

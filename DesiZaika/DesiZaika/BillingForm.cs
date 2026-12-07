@@ -18,7 +18,9 @@ namespace DesiZaika
                 Name = "btnHistory",
                 Location = new Point(40, 530),
                 Size = new Size(180, 45),
-                BackColor = Color.DarkGreen,
+                BackColor = Color.FromArgb(18, 62, 50),
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
                 ForeColor = Color.White,
                 UseVisualStyleBackColor = false
             };
@@ -32,16 +34,92 @@ namespace DesiZaika
             btnSave.Click += btnSave_Click;
 
 
-            //test sample
-            dgvOrderItems.Rows.Add("Chicken Biryani", 2, 14.99m);
-            dgvOrderItems.Rows.Add("Mango Lassi", 1, 5.99m);
+            btnAddItem.Click += btnAddItem_Click;
+            btnRemoveItem.Click += btnRemoveItem_Click;
 
+            LoadFoodItems();
+
+        }
+
+        private void LoadFoodItems()
+        {
+            try
+            {
+                FoodItemRepository repository = new FoodItemRepository();
+
+                List<FoodItem> foodItems = repository.GetAllFoodItems();
+
+                cmbFoodItems.DataSource = foodItems;
+                cmbFoodItems.DisplayMember = "Name";
+                cmbFoodItems.ValueMember = "Id";
+                cmbFoodItems.SelectedIndex = -1;
+
+                btnAddItem.Enabled = foodItems.Count > 0;
+            }
+            catch (Exception ex)
+            {
+                btnAddItem.Enabled = false;
+
+                MessageBox.Show(
+                    "Could not load the food menu:\n" + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnAddItem_Click(object? sender, EventArgs e)
+        {
+            if (cmbFoodItems.SelectedItem is not FoodItem selectedFood)
+            {
+                MessageBox.Show("Please select a food item.");
+                return;
+            }
+
+            int quantity = (int)nudQuantity.Value;
+            decimal price = selectedFood.Price;
+            decimal amount = quantity * price;
+
+            dgvOrderItems.Rows.Add(
+                selectedFood.Name,
+                quantity,
+                price,
+                amount);
+
+            btnCalculate_Click(this, EventArgs.Empty);
+
+            cmbFoodItems.SelectedIndex = -1;
+            nudQuantity.Value = 1;
+        }
+
+        private void btnRemoveItem_Click(object? sender, EventArgs e)
+        {
+            if (dgvOrderItems.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an item to remove.");
+                return;
+            }
+
+            dgvOrderItems.Rows.Remove(
+                dgvOrderItems.SelectedRows[0]);
+
+            btnCalculate_Click(this, EventArgs.Empty);
         }
 
 
         //Calculate total
         private void btnCalculate_Click(object sender, EventArgs e)
         {
+            txtSubtotal.Clear();
+            txtGST.Clear();
+            txtQST.Clear();
+            txtTotal.Clear();
+
+            if (dgvOrderItems.Rows.Count == 0)
+            {
+                return;
+            }
+
             decimal subtotal = 0m;
 
             foreach (DataGridViewRow row in dgvOrderItems.Rows)
@@ -303,7 +381,12 @@ namespace DesiZaika
                         itemCommand.ExecuteNonQuery();
                     }
 
-                    transaction.Commit();
+                    btnSave.Enabled = false;
+                    btnAddItem.Enabled = false;
+                    btnRemoveItem.Enabled = false;
+                    txtCustomer.ReadOnly = true;
+                    cmbFoodItems.Enabled = false;
+                    nudQuantity.Enabled = false;
 
                     MessageBox.Show(
                         $"Order #{orderId} saved successfully!",
