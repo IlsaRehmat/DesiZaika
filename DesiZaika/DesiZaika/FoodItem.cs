@@ -2,6 +2,9 @@
 
 namespace DesiZaika
 {
+    /// <summary>
+    /// Represents a food item available in the restaurant menu.
+    /// </summary>
     public class FoodItem
     {
         public int Id { get; set; }

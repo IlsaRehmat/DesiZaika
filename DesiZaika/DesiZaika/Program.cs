@@ -1,5 +1,8 @@
 namespace DesiZaika
 {
+    /// <summary>
+    /// Provides the application's entry point and starts the main window.
+    /// </summary>
     internal static class Program
     {
         /// <summary>

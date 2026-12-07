@@ -1,23 +1,27 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 using System.Linq;
 
 namespace DesiZaika
 {
+    /// <summary>
+    /// Displays and manages the restaurant's food menu, including search and CRUD operations.
+    /// </summary>
     public partial class MenuManagementForm : Form
     {
         private List<FoodItem> foodItems = new List<FoodItem>();
         private FoodItemRepository repository = new FoodItemRepository();
+
         public MenuManagementForm()
         {
             InitializeComponent();
 
-            cmbCategory.SelectedIndex = 0;
+            ApplyLanguage();
+            LanguageManager.SetupCategories(cmbCategory, true);
+
+            dgvFoodMenu.CellFormatting += dgvFoodMenu_CellFormatting;
 
             try
             {
@@ -26,7 +30,10 @@ namespace DesiZaika
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database connection failed: " + ex.Message);
+                MessageBox.Show(LanguageManager.Translate(
+                    "Database connection failed: ",
+                    "Échec de la connexion à la base de données : ",
+                    "Error de conexión a la base de datos: ") + ex.Message);
 
                 btnAdd.Enabled = false;
                 btnUpdate.Enabled = false;
@@ -35,12 +42,119 @@ namespace DesiZaika
                 btnRefresh.Enabled = false;
             }
         }
+
+        private void ApplyLanguage()
+        {
+            Text = LanguageManager.Translate(
+                "Desi Zaika - Food Menu Management",
+                "Desi Zaika - Gestion du menu",
+                "Desi Zaika - Gestión del menú");
+
+            btnAdd.Text = LanguageManager.Translate(
+                "Add", "Ajouter", "Agregar");
+
+            btnUpdate.Text = LanguageManager.Translate(
+                "Update", "Modifier", "Modificar");
+
+            btnDelete.Text = LanguageManager.Translate(
+                "Delete", "Supprimer", "Eliminar");
+
+            btnSearch.Text = LanguageManager.Translate(
+                "Search", "Rechercher", "Buscar");
+
+            btnRefresh.Text = LanguageManager.Translate(
+                "Refresh", "Actualiser", "Actualizar");
+
+            btnClear.Text = LanguageManager.Translate(
+                "Back", "Retour", "Volver");
+
+            txtSearch.PlaceholderText = LanguageManager.Translate(
+                "Enter dish name...",
+                "Entrez le nom du plat...",
+                "Introduzca el nombre del plato...");
+
+            TranslateLabels(this);
+        }
+
+
+        private void TranslateLabels(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is Label)
+                {
+                    control.Text = control.Text switch
+                    {
+                        "Food Menu Management" =>
+                            LanguageManager.Translate(
+                                "Food Menu Management",
+                                "Gestion du menu",
+                                "Gestión del menú"),
+
+                        "Manage your restaurant's dishes, categories and prices." =>
+                            LanguageManager.Translate(
+                                "Manage your restaurant's dishes, categories and prices.",
+                                "Gérez les plats, les catégories et les prix.",
+                                "Administre los platos, las categorías y los precios."),
+
+                        "Search food items" =>
+                            LanguageManager.Translate(
+                                "Search food items",
+                                "Rechercher des plats",
+                                "Buscar platos"),
+
+                        "Search" or "Search:" =>
+                            LanguageManager.Translate(
+                                "Search:", "Recherche:", "Buscar:"),
+
+                        "Category" or "Category:" =>
+                            LanguageManager.Translate(
+                                "Category:", "Catégorie:", "Categoría:"),
+
+                        "Food Menu" =>
+                            LanguageManager.Translate(
+                                "Food Menu",
+                                "Menu des plats",
+                                "Menú de platos"),
+
+                        _ => control.Text
+                    };
+                }
+
+                if (control.HasChildren)
+                    TranslateLabels(control);
+            }
+        }
+
+
         private void DisplayFoodItems()
         {
-            dgvFoodMenu.DataSource = null;
-            dgvFoodMenu.DataSource = foodItems;
+            BindFoodItems(foodItems);
+        }
 
-            dgvFoodMenu.Columns["Name"].HeaderText = "Food Name";
+        private void BindFoodItems(List<FoodItem> items)
+        {
+            dgvFoodMenu.DataSource = null;
+            dgvFoodMenu.DataSource = items;
+
+            dgvFoodMenu.Columns["Id"].HeaderText = "ID";
+
+            dgvFoodMenu.Columns["Name"].HeaderText =
+                LanguageManager.Translate(
+                    "Food Name", "Nom du plat", "Nombre del plato");
+
+            dgvFoodMenu.Columns["Category"].HeaderText =
+                LanguageManager.Translate(
+                    "Category", "Catégorie", "Categoría");
+
+            dgvFoodMenu.Columns["Description"].HeaderText =
+                LanguageManager.Translate(
+                    "Description", "Description", "Descripción");
+
+            dgvFoodMenu.Columns["Price"].HeaderText =
+                LanguageManager.Translate(
+                    "Price", "Prix", "Precio");
+
             dgvFoodMenu.Columns["Price"].DefaultCellStyle.Format = "C2";
 
             dgvFoodMenu.Columns["Id"].FillWeight = 30;
@@ -49,14 +163,28 @@ namespace DesiZaika
             dgvFoodMenu.Columns["Description"].FillWeight = 200;
             dgvFoodMenu.Columns["Price"].FillWeight = 60;
 
-            dgvFoodMenu.Columns["Description"].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvFoodMenu.Columns["Description"].DefaultCellStyle.WrapMode =
+                DataGridViewTriState.True;
 
-            dgvFoodMenu.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgvFoodMenu.AutoSizeRowsMode =
+                DataGridViewAutoSizeRowsMode.AllCells;
+        }
+
+        private void dgvFoodMenu_CellFormatting(
+            object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.ColumnIndex >= 0 &&
+                dgvFoodMenu.Columns[e.ColumnIndex].Name == "Category" &&
+                e.Value is string category)
+            {
+                e.Value = LanguageManager.CategoryText(category);
+                e.FormattingApplied = true;
+            }
         }
 
         private void btnAdd_Click_1(object sender, EventArgs e)
         {
-            AddFoodForm form = new AddFoodForm();
+            using AddFoodForm form = new AddFoodForm();
 
             if (form.ShowDialog() == DialogResult.OK)
             {
@@ -68,7 +196,10 @@ namespace DesiZaika
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Unable to add food item: " + ex.Message);
+                    MessageBox.Show(LanguageManager.Translate(
+                        "Unable to add food item: ",
+                        "Impossible d'ajouter le plat : ",
+                        "No se pudo agregar el plato: ") + ex.Message);
                 }
             }
         }
@@ -77,14 +208,17 @@ namespace DesiZaika
         {
             if (dgvFoodMenu.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select a food item.");
+                MessageBox.Show(LanguageManager.Translate(
+                    "Please select a food item.",
+                    "Veuillez sélectionner un plat.",
+                    "Seleccione un plato."));
                 return;
             }
 
             FoodItem item =
                 (FoodItem)dgvFoodMenu.SelectedRows[0].DataBoundItem;
 
-            AddFoodForm form = new AddFoodForm(item);
+            using AddFoodForm form = new AddFoodForm(item);
 
             if (form.ShowDialog() == DialogResult.OK)
             {
@@ -99,7 +233,10 @@ namespace DesiZaika
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Unable to update food item: " + ex.Message);
+                    MessageBox.Show(LanguageManager.Translate(
+                        "Unable to update food item: ",
+                        "Impossible de modifier le plat : ",
+                        "No se pudo modificar el plato: ") + ex.Message);
                 }
             }
         }
@@ -108,7 +245,10 @@ namespace DesiZaika
         {
             if (dgvFoodMenu.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select a food item.");
+                MessageBox.Show(LanguageManager.Translate(
+                    "Please select a food item.",
+                    "Veuillez sélectionner un plat.",
+                    "Seleccione un plato."));
                 return;
             }
 
@@ -116,8 +256,14 @@ namespace DesiZaika
                 (FoodItem)dgvFoodMenu.SelectedRows[0].DataBoundItem;
 
             DialogResult result = MessageBox.Show(
-                "Do you want to delete " + item.Name + "?",
-                "Confirm Delete",
+                LanguageManager.Translate(
+                    $"Do you want to delete {item.Name}?",
+                    $"Voulez-vous supprimer {item.Name}?",
+                    $"¿Desea eliminar {item.Name}?"),
+                LanguageManager.Translate(
+                    "Confirm Delete",
+                    "Confirmer la suppression",
+                    "Confirmar eliminación"),
                 MessageBoxButtons.YesNo);
 
             if (result == DialogResult.Yes)
@@ -130,23 +276,28 @@ namespace DesiZaika
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Unable to delete food item: " + ex.Message);
+                    MessageBox.Show(LanguageManager.Translate(
+                        "Unable to delete food item: ",
+                        "Impossible de supprimer le plat : ",
+                        "No se pudo eliminar el plato: ") + ex.Message);
                 }
             }
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            string search = txtSearch.Text.Trim().ToLower();
-            string category = cmbCategory.Text;
+            string search = txtSearch.Text.Trim();
+
+            string category =
+                Convert.ToString(cmbCategory.SelectedValue) ?? "All";
 
             var results = foodItems.Where(item =>
-                item.Name.ToLower().Contains(search) &&
+                item.Name.Contains(
+                    search, StringComparison.OrdinalIgnoreCase) &&
                 (category == "All" || item.Category == category)
             ).ToList();
 
-            dgvFoodMenu.DataSource = null;
-            dgvFoodMenu.DataSource = results;
+            BindFoodItems(results);
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
@@ -161,7 +312,10 @@ namespace DesiZaika
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to load food items: " + ex.Message);
+                MessageBox.Show(LanguageManager.Translate(
+                    "Unable to load food items: ",
+                    "Impossible de charger les plats : ",
+                    "No se pudieron cargar los platos: ") + ex.Message);
             }
         }
 

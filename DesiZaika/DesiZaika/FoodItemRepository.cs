@@ -5,6 +5,9 @@ using System.Text;
 
 namespace DesiZaika
 {
+    /// <summary>
+    /// Provides database operations for creating, reading, updating, and deleting food items.
+    /// </summary>
     internal class FoodItemRepository
     {
         private string connectionString =
