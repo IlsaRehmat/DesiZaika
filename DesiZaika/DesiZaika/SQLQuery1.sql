@@ -1,10 +1,9 @@
 ﻿
--- =============================================
 -- DESI ZAIKA
 -- Pakistani Restaurant Ordering and Billing System
 -- Developed by Ilsa Rehmat Bediya and Manal Fayyaz
 -- Database Setup Script
--- =============================================
+
 
 USE master;
 GO
@@ -19,9 +18,13 @@ GO
 USE DesiZaikaDB;
 GO
 
--- =============================================
+-- Disable identity caching to prevent ID jumps
+-- caused by SQL Server restarts
+ALTER DATABASE SCOPED CONFIGURATION
+SET IDENTITY_CACHE = OFF;
+GO
+
 -- TABLE 1: FoodItems
--- =============================================
 
 IF OBJECT_ID('dbo.FoodItems', 'U') IS NULL
 BEGIN
@@ -37,9 +40,7 @@ BEGIN
 END;
 GO
 
--- =============================================
 -- TABLE 2: Orders
--- =============================================
 
 IF OBJECT_ID('dbo.Orders', 'U') IS NULL
 BEGIN
@@ -56,9 +57,7 @@ BEGIN
 END;
 GO
 
--- =============================================
 -- TABLE 3: OrderItems
--- =============================================
 
 IF OBJECT_ID('dbo.OrderItems', 'U') IS NULL
 BEGIN
@@ -78,10 +77,8 @@ BEGIN
 END;
 GO
 
--- =============================================
 -- Insert default Pakistani food menu
 -- Existing dishes are preserved
--- =============================================
 
 INSERT INTO dbo.FoodItems
     (Name, Category, Description, Price)
@@ -150,9 +147,7 @@ WHERE NOT EXISTS
 );
 GO
 
--- =============================================
 -- Verify database setup
--- =============================================
 
 SELECT * FROM dbo.FoodItems;
 SELECT * FROM dbo.Orders;
