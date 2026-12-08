@@ -114,9 +114,6 @@ namespace DesiZaika
                 "Historial",
                 "آرڈرز کا ریکارڈ");
 
-            reportsToolStripMenuItem.Text = LanguageManager.Translate(
-                "Reports", "Rapports", "Informes", "رپورٹس");
-
             lblRestaurantName.Text = LanguageManager.Translate(
                 "Desi Zaika",
                 "Desi Zaika",
