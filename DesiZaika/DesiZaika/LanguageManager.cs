@@ -22,6 +22,7 @@ namespace DesiZaika
             {
                 "fr" => "fr-CA",
                 "es" => "es-MX",
+                "ur" => "ur-PK",
                 _ => "en-CA"
             };
 
@@ -30,12 +31,14 @@ namespace DesiZaika
         }
 
         public static string Translate(
-            string english, string french, string spanish)
+            string english, string french, string spanish,
+            string urdu = "")
         {
             return CurrentLanguage switch
             {
                 "fr" => french,
                 "es" => spanish,
+                "ur" => string.IsNullOrEmpty(urdu) ? english : urdu,
                 _ => english
             };
         }
@@ -44,12 +47,12 @@ namespace DesiZaika
         {
             return category switch
             {
-                "All" => Translate("All", "Toutes", "Todas"),
-                "Starter" => Translate("Starter", "Entrée", "Entrada"),
-                "Main Course" => Translate("Main Course", "Plat principal", "Plato principal"),
-                "Bread" => Translate("Bread", "Pain", "Pan"),
-                "Dessert" => Translate("Dessert", "Dessert", "Postre"),
-                "Beverage" => Translate("Beverage", "Boisson", "Bebida"),
+                "All" => Translate("All", "Toutes", "Todas", "تمام"),
+                "Starter" => Translate("Starter", "Entrée", "Entrada", "ابتدائی پکوان"),
+                "Main Course" => Translate("Main Course", "Plat principal", "Plato principal", "مرکزی پکوان"),
+                "Bread" => Translate("Bread", "Pain", "Pan", "روٹی اور نان"),
+                "Dessert" => Translate("Dessert", "Dessert", "Postre", "میٹھے پکوان"),
+                "Beverage" => Translate("Beverage", "Boisson", "Bebida", "مشروبات"),
                 _ => category
             };
         }

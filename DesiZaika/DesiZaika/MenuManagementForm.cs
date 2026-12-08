@@ -33,7 +33,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Database connection failed: ",
                     "Échec de la connexion à la base de données : ",
-                    "Error de conexión a la base de datos: ") + ex.Message);
+                    "Error de conexión a la base de datos: ",
+                    "ڈیٹا بیس سے رابطہ ناکام ہو گیا: ") + ex.Message);
 
                 btnAdd.Enabled = false;
                 btnUpdate.Enabled = false;
@@ -48,34 +49,51 @@ namespace DesiZaika
             Text = LanguageManager.Translate(
                 "Desi Zaika - Food Menu Management",
                 "Desi Zaika - Gestion du menu",
-                "Desi Zaika - Gestión del menú");
+                "Desi Zaika - Gestión del menú",
+                "دیسی ذائقہ - کھانوں کے مینو کا انتظام");
 
             btnAdd.Text = LanguageManager.Translate(
-                "Add", "Ajouter", "Agregar");
+                "Add", "Ajouter", "Agregar", "شامل کریں");
 
             btnUpdate.Text = LanguageManager.Translate(
-                "Update", "Modifier", "Modificar");
+                "Update", "Modifier", "Modificar", "تبدیل کریں");
 
             btnDelete.Text = LanguageManager.Translate(
-                "Delete", "Supprimer", "Eliminar");
+                "Delete", "Supprimer", "Eliminar", "حذف کریں");
 
             btnSearch.Text = LanguageManager.Translate(
-                "Search", "Rechercher", "Buscar");
+                "Search", "Rechercher", "Buscar", "تلاش کریں");
 
             btnRefresh.Text = LanguageManager.Translate(
-                "Refresh", "Actualiser", "Actualizar");
+                "Refresh", "Actualiser", "Actualizar", "تازہ کریں");
 
             btnClear.Text = LanguageManager.Translate(
-                "Back", "Retour", "Volver");
+                "Back", "Retour", "Volver", "واپس");
 
             txtSearch.PlaceholderText = LanguageManager.Translate(
                 "Enter dish name...",
                 "Entrez le nom du plat...",
-                "Introduzca el nombre del plato...");
+                "Introduzca el nombre del plato...",
+                "کھانے کا نام درج کریں...");
 
             TranslateLabels(this);
-        }
 
+            bool isUrdu = LanguageManager.CurrentLanguage == "ur";
+
+            RightToLeft direction = isUrdu
+                ? RightToLeft.Yes
+                : RightToLeft.No;
+
+            txtSearch.RightToLeft = direction;
+            cmbCategory.RightToLeft = direction;
+
+            btnAdd.RightToLeft = direction;
+            btnUpdate.RightToLeft = direction;
+            btnDelete.RightToLeft = direction;
+            btnSearch.RightToLeft = direction;
+            btnRefresh.RightToLeft = direction;
+            btnClear.RightToLeft = direction;
+        }
 
         private void TranslateLabels(Control parent)
         {
@@ -89,43 +107,57 @@ namespace DesiZaika
                             LanguageManager.Translate(
                                 "Food Menu Management",
                                 "Gestion du menu",
-                                "Gestión del menú"),
+                                "Gestión del menú",
+                                "کھانوں کے مینو کا انتظام"),
 
                         "Manage your restaurant's dishes, categories and prices." =>
                             LanguageManager.Translate(
                                 "Manage your restaurant's dishes, categories and prices.",
                                 "Gérez les plats, les catégories et les prix.",
-                                "Administre los platos, las categorías y los precios."),
+                                "Administre los platos, las categorías y los precios.",
+                                "اپنے ریستوران کے کھانوں، اقسام اور قیمتوں کا انتظام کریں۔"),
 
                         "Search food items" =>
                             LanguageManager.Translate(
                                 "Search food items",
                                 "Rechercher des plats",
-                                "Buscar platos"),
+                                "Buscar platos",
+                                "کھانے تلاش کریں"),
 
                         "Search" or "Search:" =>
                             LanguageManager.Translate(
-                                "Search:", "Recherche:", "Buscar:"),
+                                "Search:",
+                                "Recherche:",
+                                "Buscar:",
+                                "تلاش:"),
 
                         "Category" or "Category:" =>
                             LanguageManager.Translate(
-                                "Category:", "Catégorie:", "Categoría:"),
+                                "Category:",
+                                "Catégorie:",
+                                "Categoría:",
+                                "قسم:"),
 
                         "Food Menu" =>
                             LanguageManager.Translate(
                                 "Food Menu",
                                 "Menu des plats",
-                                "Menú de platos"),
+                                "Menú de platos",
+                                "کھانوں کا مینو"),
 
                         _ => control.Text
                     };
+
+                    control.RightToLeft =
+                        LanguageManager.CurrentLanguage == "ur"
+                        ? RightToLeft.Yes
+                        : RightToLeft.No;
                 }
 
                 if (control.HasChildren)
                     TranslateLabels(control);
             }
         }
-
 
         private void DisplayFoodItems()
         {
@@ -141,19 +173,31 @@ namespace DesiZaika
 
             dgvFoodMenu.Columns["Name"].HeaderText =
                 LanguageManager.Translate(
-                    "Food Name", "Nom du plat", "Nombre del plato");
+                    "Food Name",
+                    "Nom du plat",
+                    "Nombre del plato",
+                    "کھانے کا نام");
 
             dgvFoodMenu.Columns["Category"].HeaderText =
                 LanguageManager.Translate(
-                    "Category", "Catégorie", "Categoría");
+                    "Category",
+                    "Catégorie",
+                    "Categoría",
+                    "قسم");
 
             dgvFoodMenu.Columns["Description"].HeaderText =
                 LanguageManager.Translate(
-                    "Description", "Description", "Descripción");
+                    "Description",
+                    "Description",
+                    "Descripción",
+                    "تفصیل");
 
             dgvFoodMenu.Columns["Price"].HeaderText =
                 LanguageManager.Translate(
-                    "Price", "Prix", "Precio");
+                    "Price",
+                    "Prix",
+                    "Precio",
+                    "قیمت");
 
             dgvFoodMenu.Columns["Price"].DefaultCellStyle.Format = "C2";
 
@@ -199,7 +243,8 @@ namespace DesiZaika
                     MessageBox.Show(LanguageManager.Translate(
                         "Unable to add food item: ",
                         "Impossible d'ajouter le plat : ",
-                        "No se pudo agregar el plato: ") + ex.Message);
+                        "No se pudo agregar el plato: ",
+                        "کھانا شامل نہیں کیا جا سکا: ") + ex.Message);
                 }
             }
         }
@@ -211,7 +256,9 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Please select a food item.",
                     "Veuillez sélectionner un plat.",
-                    "Seleccione un plato."));
+                    "Seleccione un plato.",
+                    "براہ کرم ایک کھانا منتخب کریں۔"));
+
                 return;
             }
 
@@ -236,7 +283,8 @@ namespace DesiZaika
                     MessageBox.Show(LanguageManager.Translate(
                         "Unable to update food item: ",
                         "Impossible de modifier le plat : ",
-                        "No se pudo modificar el plato: ") + ex.Message);
+                        "No se pudo modificar el plato: ",
+                        "کھانے میں تبدیلی نہیں کی جا سکی: ") + ex.Message);
                 }
             }
         }
@@ -248,7 +296,9 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Please select a food item.",
                     "Veuillez sélectionner un plat.",
-                    "Seleccione un plato."));
+                    "Seleccione un plato.",
+                    "براہ کرم ایک کھانا منتخب کریں۔"));
+
                 return;
             }
 
@@ -259,11 +309,15 @@ namespace DesiZaika
                 LanguageManager.Translate(
                     $"Do you want to delete {item.Name}?",
                     $"Voulez-vous supprimer {item.Name}?",
-                    $"¿Desea eliminar {item.Name}?"),
+                    $"¿Desea eliminar {item.Name}?",
+                    $"کیا آپ {item.Name} کو حذف کرنا چاہتے ہیں؟"),
+
                 LanguageManager.Translate(
                     "Confirm Delete",
                     "Confirmer la suppression",
-                    "Confirmar eliminación"),
+                    "Confirmar eliminación",
+                    "حذف کرنے کی تصدیق"),
+
                 MessageBoxButtons.YesNo);
 
             if (result == DialogResult.Yes)
@@ -279,7 +333,8 @@ namespace DesiZaika
                     MessageBox.Show(LanguageManager.Translate(
                         "Unable to delete food item: ",
                         "Impossible de supprimer le plat : ",
-                        "No se pudo eliminar el plato: ") + ex.Message);
+                        "No se pudo eliminar el plato: ",
+                        "کھانا حذف نہیں کیا جا سکا: ") + ex.Message);
                 }
             }
         }
@@ -315,7 +370,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Unable to load food items: ",
                     "Impossible de charger les plats : ",
-                    "No se pudieron cargar los platos: ") + ex.Message);
+                    "No se pudieron cargar los platos: ",
+                    "کھانوں کی فہرست لوڈ نہیں ہو سکی: ") + ex.Message);
             }
         }
 

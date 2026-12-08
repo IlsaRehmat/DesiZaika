@@ -18,7 +18,8 @@ namespace DesiZaika
                 Text = LanguageManager.Translate(
                     "View Order History",
                     "Historique",
-                    "Ver historial"),
+                    "Ver historial",
+                    "آرڈرز کا ریکارڈ دیکھیں"),
 
                 Name = "btnHistory",
                 Location = new Point(40, 530),
@@ -49,93 +50,143 @@ namespace DesiZaika
             Text = LanguageManager.Translate(
                 "Desi Zaika - Customer Orders & Billing",
                 "Desi Zaika - Commandes et facturation",
-                "Desi Zaika - Pedidos y facturación");
+                "Desi Zaika - Pedidos y facturación",
+                "دیسی ذائقہ - گاہکوں کے آرڈرز اور بل");
 
             lblTitle.Text = LanguageManager.Translate(
                 "Customer Orders && Billing",
                 "Commandes et facturation",
-                "Pedidos y facturación");
+                "Pedidos y facturación",
+                "گاہکوں کے آرڈرز اور بل");
 
             lblCustomer.Text = LanguageManager.Translate(
                 "Customer Name:",
                 "Nom du client :",
-                "Cliente:");
-
-            lblSubtotal.Text = LanguageManager.Translate(
-                "Subtotal:", "Sous-total :", "Subtotal:");
-
-            lblGST.Text = LanguageManager.Translate(
-                "GST (5%):", "TPS (5 %) :", "GST (5%):");
-
-            lblQST.Text = LanguageManager.Translate(
-                "QST (9.975%):",
-                "TVQ (9,975 %) :",
-                "QST (9.975%):");
-
-            lblTotal.Text = LanguageManager.Translate(
-                "Total:", "Total :", "Total:");
-
-            btnCalculate.Text = LanguageManager.Translate(
-                "Calculate", "Calculer", "Calcular");
-
-            btnReceipt.Text = LanguageManager.Translate(
-                "Generate Receipt", "Créer le reçu", "Crear recibo");
-
-            btnSave.Text = LanguageManager.Translate(
-                "Save Order", "Enregistrer", "Guardar pedido");
-
-            btnAddItem.Text = LanguageManager.Translate(
-                "Add Item", "Ajouter", "Agregar");
-
-            btnRemoveItem.Text = LanguageManager.Translate(
-                "Remove Item", "Retirer", "Quitar");
-
-            dgvOrderItems.Columns["Item"].HeaderText =
-                LanguageManager.Translate(
-                    "Item", "Plat", "Plato");
-
-            dgvOrderItems.Columns["Quantity"].HeaderText =
-                LanguageManager.Translate(
-                    "Quantity", "Quantité", "Cantidad");
-
-            dgvOrderItems.Columns["Price"].HeaderText =
-                LanguageManager.Translate(
-                    "Price", "Prix", "Precio");
-
-            dgvOrderItems.Columns["Amount"].HeaderText =
-                LanguageManager.Translate(
-                    "Amount", "Montant", "Importe");
-
-
-            lblDescription.Text = LanguageManager.Translate(
-                "Create customer orders, calculate bills and generate receipts.",
-                "Créez des commandes, calculez les factures et générez des reçus.",
-                "Cree pedidos, calcule cuentas y genere recibos.");
-
-            txtCustomer.PlaceholderText = LanguageManager.Translate(
-                "Enter customer name",
-                "Entrez le nom du client",
-                "Introduzca el nombre del cliente");
-
-            lblFoodItem.Text = LanguageManager.Translate(
-                "Select Food Item:",
-                "Choisir un plat :",
-                "Seleccionar plato:");
-
-            lblQuantity.Text = LanguageManager.Translate(
-                "Quantity:",
-                "Quantité :",
-                "Cantidad:");
+                "Cliente:",
+                "گاہک کا نام:");
 
             lblSubtotal.Text = LanguageManager.Translate(
                 "Subtotal ($):",
                 "Sous-total ($) :",
-                "Subtotal ($):");
+                "Subtotal ($):",
+                "ذیلی مجموعہ ($):");
+
+            lblGST.Text = LanguageManager.Translate(
+                "GST (5%):",
+                "TPS (5 %) :",
+                "GST (5%):",
+                "جی ایس ٹی (5%):");
+
+            lblQST.Text = LanguageManager.Translate(
+                "QST (9.975%):",
+                "TVQ (9,975 %) :",
+                "QST (9.975%):",
+                "کیو ایس ٹی (9.975%):");
 
             lblTotal.Text = LanguageManager.Translate(
                 "Final Total ($):",
                 "Total final ($) :",
-                "Total final ($):");
+                "Total final ($):",
+                "کل رقم ($):");
+
+            btnCalculate.Text = LanguageManager.Translate(
+                "Calculate",
+                "Calculer",
+                "Calcular",
+                "حساب کریں");
+
+            btnReceipt.Text = LanguageManager.Translate(
+                "Generate Receipt",
+                "Créer le reçu",
+                "Crear recibo",
+                "رسید بنائیں");
+
+            btnSave.Text = LanguageManager.Translate(
+                "Save Order",
+                "Enregistrer",
+                "Guardar pedido",
+                "آرڈر محفوظ کریں");
+
+            btnAddItem.Text = LanguageManager.Translate(
+                "Add Item",
+                "Ajouter",
+                "Agregar",
+                "شامل کریں");
+
+            btnRemoveItem.Text = LanguageManager.Translate(
+                "Remove Item",
+                "Retirer",
+                "Quitar",
+                "ہٹا دیں");
+
+            dgvOrderItems.Columns["Item"].HeaderText =
+                LanguageManager.Translate(
+                    "Item", "Plat", "Plato", "کھانا");
+
+            dgvOrderItems.Columns["Quantity"].HeaderText =
+                LanguageManager.Translate(
+                    "Quantity", "Quantité", "Cantidad", "تعداد");
+
+            dgvOrderItems.Columns["Price"].HeaderText =
+                LanguageManager.Translate(
+                    "Price", "Prix", "Precio", "قیمت");
+
+            dgvOrderItems.Columns["Amount"].HeaderText =
+                LanguageManager.Translate(
+                    "Amount", "Montant", "Importe", "رقم");
+
+            lblDescription.Text = LanguageManager.Translate(
+                "Create customer orders, calculate bills and generate receipts.",
+                "Créez des commandes, calculez les factures et générez des reçus.",
+                "Cree pedidos, calcule cuentas y genere recibos.",
+                "گاہکوں کے آرڈرز بنائیں، بل کا حساب کریں اور رسید بنائیں۔");
+
+            txtCustomer.PlaceholderText = LanguageManager.Translate(
+                "Enter customer name",
+                "Entrez le nom du client",
+                "Introduzca el nombre del cliente",
+                "گاہک کا نام درج کریں");
+
+            lblFoodItem.Text = LanguageManager.Translate(
+                "Select Food Item:",
+                "Choisir un plat :",
+                "Seleccionar plato:",
+                "کھانا منتخب کریں:");
+
+            lblQuantity.Text = LanguageManager.Translate(
+                "Quantity:",
+                "Quantité :",
+                "Cantidad:",
+                "تعداد:");
+
+            // Adjust text direction for Urdu.
+            bool isUrdu = LanguageManager.CurrentLanguage == "ur";
+
+            RightToLeft direction = isUrdu
+                ? RightToLeft.Yes
+                : RightToLeft.No;
+
+            lblTitle.RightToLeft = direction;
+            lblDescription.RightToLeft = direction;
+            lblCustomer.RightToLeft = direction;
+            lblFoodItem.RightToLeft = direction;
+            lblQuantity.RightToLeft = direction;
+            lblSubtotal.RightToLeft = direction;
+            lblGST.RightToLeft = direction;
+            lblQST.RightToLeft = direction;
+            lblTotal.RightToLeft = direction;
+
+            txtCustomer.RightToLeft = direction;
+            cmbFoodItems.RightToLeft = direction;
+
+            btnCalculate.RightToLeft = direction;
+            btnReceipt.RightToLeft = direction;
+            btnSave.RightToLeft = direction;
+            btnAddItem.RightToLeft = direction;
+            btnRemoveItem.RightToLeft = direction;
+
+            if (Controls["btnHistory"] is Button historyButton)
+                historyButton.RightToLeft = direction;
         }
 
         private void TranslateExtraLabels(Control parent)
@@ -149,21 +200,31 @@ namespace DesiZaika
                     {
                         "Food Item" =>
                             LanguageManager.Translate(
-                                "Food Item:", "Plat:", "Plato:"),
+                                "Food Item:",
+                                "Plat:",
+                                "Plato:",
+                                "کھانا:"),
 
                         "Select Food Item" or "Select Food" =>
                             LanguageManager.Translate(
                                 "Select Food Item:",
                                 "Choisir un plat:",
-                                "Seleccionar plato:"),
+                                "Seleccionar plato:",
+                                "کھانا منتخب کریں:"),
 
                         "Quantity" =>
                             LanguageManager.Translate(
-                                "Quantity:", "Quantité:", "Cantidad:"),
+                                "Quantity:",
+                                "Quantité:",
+                                "Cantidad:",
+                                "تعداد:"),
 
                         "Food" =>
                             LanguageManager.Translate(
-                                "Food:", "Plat:", "Plato:"),
+                                "Food:",
+                                "Plat:",
+                                "Plato:",
+                                "کھانا:"),
 
                         _ => control.Text
                     };
@@ -199,12 +260,14 @@ namespace DesiZaika
                     LanguageManager.Translate(
                         "Could not load the food menu:\n",
                         "Impossible de charger le menu :\n",
-                        "No se pudo cargar el menú:\n") + ex.Message,
+                        "No se pudo cargar el menú:\n",
+                        "کھانوں کا مینو لوڈ نہیں ہو سکا:\n") + ex.Message,
 
                     LanguageManager.Translate(
                         "Database Error",
                         "Erreur de base de données",
-                        "Error de base de datos"),
+                        "Error de base de datos",
+                        "ڈیٹا بیس کی خرابی"),
 
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -218,7 +281,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Please select a food item.",
                     "Veuillez sélectionner un plat.",
-                    "Seleccione un plato."));
+                    "Seleccione un plato.",
+                    "براہ کرم ایک کھانا منتخب کریں۔"));
 
                 return;
             }
@@ -246,7 +310,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Please select an item to remove.",
                     "Veuillez sélectionner un article à retirer.",
-                    "Seleccione un artículo para quitar."));
+                    "Seleccione un artículo para quitar.",
+                    "براہ کرم ہٹانے کے لیے ایک کھانا منتخب کریں۔"));
 
                 return;
             }
@@ -291,7 +356,8 @@ namespace DesiZaika
                     MessageBox.Show(LanguageManager.Translate(
                         "Please enter valid prices and quantities.",
                         "Veuillez entrer des prix et quantités valides.",
-                        "Introduzca precios y cantidades válidos."));
+                        "Introduzca precios y cantidades válidos.",
+                        "براہ کرم درست قیمت اور تعداد درج کریں۔"));
 
                     return;
                 }
@@ -324,7 +390,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Please calculate the bill first.",
                     "Veuillez calculer la facture.",
-                    "Calcule primero la cuenta."));
+                    "Calcule primero la cuenta.",
+                    "براہ کرم پہلے بل کا حساب کریں۔"));
 
                 return;
             }
@@ -336,27 +403,34 @@ namespace DesiZaika
                 customerName = LanguageManager.Translate(
                     "Walk-in Customer",
                     "Client de passage",
-                    "Cliente sin reserva");
+                    "Cliente sin reserva",
+                    "عام گاہک");
             }
 
             System.Text.StringBuilder receipt =
                 new System.Text.StringBuilder();
 
             receipt.AppendLine("==================================");
-            receipt.AppendLine("             DESI ZAIKA");
+
+            receipt.AppendLine(LanguageManager.Translate(
+                "             DESI ZAIKA",
+                "             DESI ZAIKA",
+                "             DESI ZAIKA",
+                "دیسی ذائقہ"));
 
             receipt.AppendLine(LanguageManager.Translate(
                 "       Pakistani Restaurant",
                 "       Restaurant pakistanais",
-                "       Restaurante pakistaní"));
+                "       Restaurante pakistaní",
+                "پاکستانی ریستوران"));
 
             receipt.AppendLine("==================================");
 
             receipt.AppendLine(
-                $"{LanguageManager.Translate("Date", "Date", "Fecha")}: {DateTime.Now:yyyy-MM-dd HH:mm}");
+                $"{LanguageManager.Translate("Date", "Date", "Fecha", "تاریخ")}: {DateTime.Now:yyyy-MM-dd HH:mm}");
 
             receipt.AppendLine(
-                $"{LanguageManager.Translate("Customer", "Client", "Cliente")}: {customerName}");
+                $"{LanguageManager.Translate("Customer", "Client", "Cliente", "گاہک")}: {customerName}");
 
             receipt.AppendLine("----------------------------------");
 
@@ -377,30 +451,34 @@ namespace DesiZaika
                 receipt.AppendLine($"{item} x {quantity}");
 
                 receipt.AppendLine(
-                    $"    {LanguageManager.Translate("Amount", "Montant", "Importe")}: ${amount}");
+                    $"    {LanguageManager.Translate("Amount", "Montant", "Importe", "رقم")}: ${amount}");
             }
 
             receipt.AppendLine("----------------------------------");
 
             receipt.AppendLine(
-                $"{LanguageManager.Translate("Subtotal", "Sous-total", "Subtotal")}: ${txtSubtotal.Text}");
+                $"{LanguageManager.Translate("Subtotal", "Sous-total", "Subtotal", "ذیلی مجموعہ")}: ${txtSubtotal.Text}");
 
             receipt.AppendLine(
-                $"{LanguageManager.Translate("GST (5%)", "TPS (5 %)", "GST (5%)")}: ${txtGST.Text}");
+                $"{LanguageManager.Translate("GST (5%)", "TPS (5 %)", "GST (5%)", "جی ایس ٹی (5%)")}: ${txtGST.Text}");
 
             receipt.AppendLine(
-                $"{LanguageManager.Translate("QST (9.975%)", "TVQ (9,975 %)", "QST (9.975%)")}: ${txtQST.Text}");
+                $"{LanguageManager.Translate("QST (9.975%)", "TVQ (9,975 %)", "QST (9.975%)", "کیو ایس ٹی (9.975%)")}: ${txtQST.Text}");
 
-            receipt.AppendLine($"TOTAL: ${txtTotal.Text}");
+            receipt.AppendLine(
+                $"{LanguageManager.Translate("TOTAL", "TOTAL", "TOTAL", "کل رقم")}: ${txtTotal.Text}");
 
             receipt.AppendLine("==================================");
 
             receipt.AppendLine(LanguageManager.Translate(
                 "       Thank you for visiting!",
                 "       Merci de votre visite !",
-                "       ¡Gracias por su visita!"));
+                "       ¡Gracias por su visita!",
+                "تشریف لانے کا شکریہ!"));
 
             receipt.AppendLine("==================================");
+
+            bool isUrdu = LanguageManager.CurrentLanguage == "ur";
 
             // Display receipt in a separate window
             using Form receiptForm = new Form
@@ -408,7 +486,8 @@ namespace DesiZaika
                 Text = LanguageManager.Translate(
                     "Desi Zaika - Customer Receipt",
                     "Desi Zaika - Reçu client",
-                    "Desi Zaika - Recibo del cliente"),
+                    "Desi Zaika - Recibo del cliente",
+                    "دیسی ذائقہ - گاہک کی رسید"),
 
                 Size = new Size(480, 620),
                 StartPosition = FormStartPosition.CenterParent
@@ -420,7 +499,19 @@ namespace DesiZaika
                 ReadOnly = true,
                 ScrollBars = ScrollBars.Vertical,
                 Dock = DockStyle.Fill,
-                Font = new Font("Consolas", 11),
+
+                Font = isUrdu
+                    ? new Font("Segoe UI", 12)
+                    : new Font("Consolas", 11),
+
+                RightToLeft = isUrdu
+                    ? RightToLeft.Yes
+                    : RightToLeft.No,
+
+                TextAlign = isUrdu
+                    ? HorizontalAlignment.Right
+                    : HorizontalAlignment.Left,
+
                 Text = receipt.ToString()
             };
 
@@ -445,7 +536,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Please calculate a valid bill first.",
                     "Veuillez calculer une facture valide.",
-                    "Calcule primero una cuenta válida."));
+                    "Calcule primero una cuenta válida.",
+                    "براہ کرم پہلے درست بل کا حساب کریں۔"));
 
                 return;
             }
@@ -455,7 +547,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "There are no items to save.",
                     "Aucun article à enregistrer.",
-                    "No hay artículos para guardar."));
+                    "No hay artículos para guardar.",
+                    "محفوظ کرنے کے لیے کوئی کھانا موجود نہیں ہے۔"));
 
                 return;
             }
@@ -487,7 +580,8 @@ namespace DesiZaika
                     MessageBox.Show(LanguageManager.Translate(
                         "Please check the order items.",
                         "Veuillez vérifier les articles de la commande.",
-                        "Revise los artículos del pedido."));
+                        "Revise los artículos del pedido.",
+                        "براہ کرم آرڈر میں شامل کھانوں کو چیک کریں۔"));
 
                     return;
                 }
@@ -502,7 +596,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "There are no items to save.",
                     "Aucun article à enregistrer.",
-                    "No hay artículos para guardar."));
+                    "No hay artículos para guardar.",
+                    "محفوظ کرنے کے لیے کوئی کھانا موجود نہیں ہے۔"));
 
                 return;
             }
@@ -522,7 +617,8 @@ namespace DesiZaika
                 MessageBox.Show(LanguageManager.Translate(
                     "Customer or food item name is too long.",
                     "Le nom du client ou du plat est trop long.",
-                    "El nombre del cliente o del plato es demasiado largo."));
+                    "El nombre del cliente o del plato es demasiado largo.",
+                    "گاہک یا کھانے کا نام بہت لمبا ہے۔"));
 
                 return;
             }
@@ -633,7 +729,8 @@ namespace DesiZaika
                     LanguageManager.Translate(
                         $"Order #{orderId} saved successfully!",
                         $"Commande #{orderId} enregistrée !",
-                        $"¡Pedido #{orderId} guardado correctamente!"),
+                        $"¡Pedido #{orderId} guardado correctamente!",
+                        $"آرڈر نمبر {orderId} کامیابی سے محفوظ ہو گیا!"),
 
                     "Desi Zaika",
                     MessageBoxButtons.OK,
@@ -645,12 +742,14 @@ namespace DesiZaika
                     LanguageManager.Translate(
                         "Could not save the order:\n",
                         "Impossible d’enregistrer la commande :\n",
-                        "No se pudo guardar el pedido:\n") + ex.Message,
+                        "No se pudo guardar el pedido:\n",
+                        "آرڈر محفوظ نہیں ہو سکا:\n") + ex.Message,
 
                     LanguageManager.Translate(
                         "Database Error",
                         "Erreur de base de données",
-                        "Error de base de datos"),
+                        "Error de base de datos",
+                        "ڈیٹا بیس کی خرابی"),
 
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);

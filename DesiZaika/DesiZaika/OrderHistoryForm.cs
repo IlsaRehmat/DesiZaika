@@ -28,27 +28,44 @@ namespace DesiZaika
             Text = LanguageManager.Translate(
                 "Desi Zaika - Order History",
                 "Desi Zaika - Historique des commandes",
-                "Desi Zaika - Historial de pedidos");
+                "Desi Zaika - Historial de pedidos",
+                "دیسی ذائقہ - آرڈرز کا ریکارڈ");
 
             lblTitle.Text = LanguageManager.Translate(
                 "DESI ZAIKA - ORDER HISTORY",
                 "DESI ZAIKA - HISTORIQUE DES COMMANDES",
-                "DESI ZAIKA - HISTORIAL DE PEDIDOS");
+                "DESI ZAIKA - HISTORIAL DE PEDIDOS",
+                "دیسی ذائقہ - آرڈرز کا ریکارڈ");
 
             lblOrders.Text = LanguageManager.Translate(
                 "Previous Orders",
                 "Commandes précédentes",
-                "Pedidos anteriores");
+                "Pedidos anteriores",
+                "پچھلے آرڈرز");
 
             lblItems.Text = LanguageManager.Translate(
                 "Items in Selected Order",
                 "Articles de la commande sélectionnée",
-                "Artículos del pedido seleccionado");
+                "Artículos del pedido seleccionado",
+                "منتخب آرڈر میں شامل کھانے");
 
             btnRefresh.Text = LanguageManager.Translate(
                 "Refresh Orders",
                 "Actualiser",
-                "Actualizar");
+                "Actualizar",
+                "آرڈرز تازہ کریں");
+
+            // Adjust text direction for Urdu.
+            bool isUrdu = LanguageManager.CurrentLanguage == "ur";
+
+            RightToLeft direction = isUrdu
+                ? RightToLeft.Yes
+                : RightToLeft.No;
+
+            lblTitle.RightToLeft = direction;
+            lblOrders.RightToLeft = direction;
+            lblItems.RightToLeft = direction;
+            btnRefresh.RightToLeft = direction;
 
             lblTitle.Left =
                 (ClientSize.Width - lblTitle.Width) / 2;
@@ -91,29 +108,52 @@ namespace DesiZaika
 
                 dgvOrders.Columns["OrderID"]!.HeaderText =
                     LanguageManager.Translate(
-                        "Order #", "Commande #", "Pedido #");
+                        "Order #",
+                        "Commande #",
+                        "Pedido #",
+                        "آرڈر نمبر");
 
                 dgvOrders.Columns["CustomerName"]!.HeaderText =
                     LanguageManager.Translate(
-                        "Customer", "Client", "Cliente");
+                        "Customer",
+                        "Client",
+                        "Cliente",
+                        "گاہک");
 
                 dgvOrders.Columns["OrderDate"]!.HeaderText =
                     LanguageManager.Translate(
-                        "Date", "Date", "Fecha");
+                        "Date",
+                        "Date",
+                        "Fecha",
+                        "تاریخ");
 
                 dgvOrders.Columns["Subtotal"]!.HeaderText =
                     LanguageManager.Translate(
-                        "Subtotal", "Sous-total", "Subtotal");
+                        "Subtotal",
+                        "Sous-total",
+                        "Subtotal",
+                        "ذیلی مجموعہ");
 
                 dgvOrders.Columns["GST"]!.HeaderText =
                     LanguageManager.Translate(
-                        "GST", "TPS", "GST");
+                        "GST",
+                        "TPS",
+                        "GST",
+                        "جی ایس ٹی");
 
                 dgvOrders.Columns["QST"]!.HeaderText =
                     LanguageManager.Translate(
-                        "QST", "TVQ", "QST");
+                        "QST",
+                        "TVQ",
+                        "QST",
+                        "کیو ایس ٹی");
 
-                dgvOrders.Columns["Total"]!.HeaderText = "Total ($)";
+                dgvOrders.Columns["Total"]!.HeaderText =
+                    LanguageManager.Translate(
+                        "Total ($)",
+                        "Total ($)",
+                        "Total ($)",
+                        "کل رقم ($)");
 
                 dgvOrders.ClearSelection();
                 dgvItems.DataSource = null;
@@ -124,11 +164,15 @@ namespace DesiZaika
                     LanguageManager.Translate(
                         "Could not load orders:\n",
                         "Impossible de charger les commandes :\n",
-                        "No se pudieron cargar los pedidos:\n") + ex.Message,
+                        "No se pudieron cargar los pedidos:\n",
+                        "آرڈرز لوڈ نہیں ہو سکے:\n") + ex.Message,
+
                     LanguageManager.Translate(
                         "Database Error",
                         "Erreur de base de données",
-                        "Error de base de datos"),
+                        "Error de base de datos",
+                        "ڈیٹا بیس کی خرابی"),
+
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
@@ -168,21 +212,31 @@ namespace DesiZaika
 
                 dgvItems.Columns["ItemName"]!.HeaderText =
                     LanguageManager.Translate(
-                        "Food Item", "Plat", "Plato");
+                        "Food Item",
+                        "Plat",
+                        "Plato",
+                        "کھانے کا نام");
 
                 dgvItems.Columns["Quantity"]!.HeaderText =
                     LanguageManager.Translate(
-                        "Quantity", "Quantité", "Cantidad");
+                        "Quantity",
+                        "Quantité",
+                        "Cantidad",
+                        "تعداد");
 
                 dgvItems.Columns["UnitPrice"]!.HeaderText =
                     LanguageManager.Translate(
                         "Unit Price ($)",
                         "Prix unitaire ($)",
-                        "Precio unitario ($)");
+                        "Precio unitario ($)",
+                        "فی عدد قیمت ($)");
 
                 dgvItems.Columns["Amount"]!.HeaderText =
                     LanguageManager.Translate(
-                        "Amount ($)", "Montant ($)", "Importe ($)");
+                        "Amount ($)",
+                        "Montant ($)",
+                        "Importe ($)",
+                        "رقم ($)");
             }
             catch (Exception ex)
             {
@@ -190,11 +244,15 @@ namespace DesiZaika
                     LanguageManager.Translate(
                         "Could not load order items:\n",
                         "Impossible de charger les articles :\n",
-                        "No se pudieron cargar los artículos:\n") + ex.Message,
+                        "No se pudieron cargar los artículos:\n",
+                        "آرڈر میں شامل کھانے لوڈ نہیں ہو سکے:\n") + ex.Message,
+
                     LanguageManager.Translate(
                         "Database Error",
                         "Erreur de base de données",
-                        "Error de base de datos"),
+                        "Error de base de datos",
+                        "ڈیٹا بیس کی خرابی"),
+
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
