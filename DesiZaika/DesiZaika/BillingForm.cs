@@ -5,7 +5,8 @@ using System.Globalization;
 namespace DesiZaika
 {
     /// <summary>
-    /// Creates customer orders, calculates totals and taxes, saves orders, and generates receipts.
+    /// Creates and updates customer orders, calculates totals
+    /// and taxes, saves orders, and generates receipts.
     /// </summary>
     public partial class BillingForm : Form
     {
@@ -40,6 +41,9 @@ namespace DesiZaika
 
             btnAddItem.Click += btnAddItem_Click;
             btnRemoveItem.Click += btnRemoveItem_Click;
+            btnUpdateQuantity.Click += btnUpdateQuantity_Click;
+
+            dgvOrderItems.CellClick += dgvOrderItems_CellClick;
 
             ApplyLanguage();
             LoadFoodItems();
@@ -113,6 +117,12 @@ namespace DesiZaika
                 "Agregar",
                 "شامل کریں");
 
+            btnUpdateQuantity.Text = LanguageManager.Translate(
+                "Update Quantity",
+                "Modifier quantité",
+                "Cambiar cantidad",
+                "تعداد تبدیل کریں");
+
             btnRemoveItem.Text = LanguageManager.Translate(
                 "Remove Item",
                 "Retirer",
@@ -159,7 +169,7 @@ namespace DesiZaika
                 "Cantidad:",
                 "تعداد:");
 
-            // Adjust text direction for Urdu.
+            // Adjust text direction for Urdu
             bool isUrdu = LanguageManager.CurrentLanguage == "ur";
 
             RightToLeft direction = isUrdu
@@ -183,56 +193,11 @@ namespace DesiZaika
             btnReceipt.RightToLeft = direction;
             btnSave.RightToLeft = direction;
             btnAddItem.RightToLeft = direction;
+            btnUpdateQuantity.RightToLeft = direction;
             btnRemoveItem.RightToLeft = direction;
 
             if (Controls["btnHistory"] is Button historyButton)
                 historyButton.RightToLeft = direction;
-        }
-
-        private void TranslateExtraLabels(Control parent)
-        {
-            foreach (Control control in parent.Controls)
-            {
-                if (control is Label)
-                {
-                    control.Text = control.Text.Trim()
-                        .TrimEnd(':').Trim() switch
-                    {
-                        "Food Item" =>
-                            LanguageManager.Translate(
-                                "Food Item:",
-                                "Plat:",
-                                "Plato:",
-                                "کھانا:"),
-
-                        "Select Food Item" or "Select Food" =>
-                            LanguageManager.Translate(
-                                "Select Food Item:",
-                                "Choisir un plat:",
-                                "Seleccionar plato:",
-                                "کھانا منتخب کریں:"),
-
-                        "Quantity" =>
-                            LanguageManager.Translate(
-                                "Quantity:",
-                                "Quantité:",
-                                "Cantidad:",
-                                "تعداد:"),
-
-                        "Food" =>
-                            LanguageManager.Translate(
-                                "Food:",
-                                "Plat:",
-                                "Plato:",
-                                "کھانا:"),
-
-                        _ => control.Text
-                    };
-                }
-
-                if (control.HasChildren)
-                    TranslateExtraLabels(control);
-            }
         }
 
         private void LoadFoodItems()
@@ -274,8 +239,12 @@ namespace DesiZaika
             }
         }
 
+        // Add a food item to the customer order
         private void btnAddItem_Click(object? sender, EventArgs e)
         {
+            if (!btnSave.Enabled)
+                return;
+
             if (cmbFoodItems.SelectedItem is not FoodItem selectedFood)
             {
                 MessageBox.Show(LanguageManager.Translate(
@@ -303,8 +272,93 @@ namespace DesiZaika
             nudQuantity.Value = 1;
         }
 
+        // Display the selected item's current quantity
+        private void dgvOrderItems_CellClick(
+            object? sender, DataGridViewCellEventArgs e)
+        {
+            if (!btnSave.Enabled || e.RowIndex < 0)
+                return;
+
+            DataGridViewRow row =
+                dgvOrderItems.Rows[e.RowIndex];
+
+            if (row.IsNewRow)
+                return;
+
+            if (int.TryParse(
+                Convert.ToString(row.Cells["Quantity"].Value),
+                out int quantity))
+            {
+                if (quantity >= nudQuantity.Minimum &&
+                    quantity <= nudQuantity.Maximum)
+                {
+                    nudQuantity.Value = quantity;
+                }
+            }
+        }
+
+        // Update the quantity of an existing order item
+        private void btnUpdateQuantity_Click(
+            object? sender, EventArgs e)
+        {
+            if (!btnSave.Enabled)
+                return;
+
+            if (dgvOrderItems.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(LanguageManager.Translate(
+                    "Please select an item to update.",
+                    "Veuillez sélectionner un article à modifier.",
+                    "Seleccione un artículo para modificar.",
+                    "براہ کرم تبدیل کرنے کے لیے ایک کھانا منتخب کریں۔"));
+
+                return;
+            }
+
+            DataGridViewRow selectedRow =
+                dgvOrderItems.SelectedRows[0];
+
+            int newQuantity = (int)nudQuantity.Value;
+
+            if (newQuantity < 1 || newQuantity > 100)
+            {
+                MessageBox.Show(LanguageManager.Translate(
+                    "Please enter a quantity between 1 and 100.",
+                    "Veuillez entrer une quantité entre 1 et 100.",
+                    "Introduzca una cantidad entre 1 y 100.",
+                    "براہ کرم 1 سے 100 کے درمیان تعداد درج کریں۔"));
+
+                return;
+            }
+
+            if (!decimal.TryParse(
+                Convert.ToString(selectedRow.Cells["Price"].Value),
+                out decimal price) || price < 0)
+            {
+                MessageBox.Show(LanguageManager.Translate(
+                    "Invalid item price.",
+                    "Prix du plat invalide.",
+                    "Precio del plato no válido.",
+                    "کھانے کی قیمت درست نہیں ہے۔"));
+
+                return;
+            }
+
+            decimal newAmount = newQuantity * price;
+
+            selectedRow.Cells["Quantity"].Value = newQuantity;
+            selectedRow.Cells["Amount"].Value = newAmount;
+
+            // Recalculate subtotal, taxes and final total
+            btnCalculate_Click(this, EventArgs.Empty);
+        }
+
+        // Remove an item from the customer order
         private void btnRemoveItem_Click(object? sender, EventArgs e)
         {
+            if (!btnSave.Enabled)
+                return;
+
             if (dgvOrderItems.SelectedRows.Count == 0)
             {
                 MessageBox.Show(LanguageManager.Translate(
@@ -320,10 +374,12 @@ namespace DesiZaika
                 dgvOrderItems.SelectedRows[0]);
 
             btnCalculate_Click(this, EventArgs.Empty);
+
+            nudQuantity.Value = 1;
         }
 
-        // Calculate total
-        private void btnCalculate_Click(object sender, EventArgs e)
+        // Calculate subtotal, taxes and final total
+        private void btnCalculate_Click(object? sender, EventArgs e)
         {
             txtSubtotal.Clear();
             txtGST.Clear();
@@ -381,7 +437,7 @@ namespace DesiZaika
         }
 
         // Generate receipt
-        private void btnReceipt_Click(object sender, EventArgs e)
+        private void btnReceipt_Click(object? sender, EventArgs e)
         {
             btnCalculate_Click(sender, e);
 
@@ -519,8 +575,8 @@ namespace DesiZaika
             receiptForm.ShowDialog(this);
         }
 
-        // Save orders
-        private void btnSave_Click(object sender, EventArgs e)
+        // Save customer orders
+        private void btnSave_Click(object? sender, EventArgs e)
         {
             if (!btnSave.Enabled)
                 return;
@@ -719,6 +775,7 @@ namespace DesiZaika
 
                 btnSave.Enabled = false;
                 btnAddItem.Enabled = false;
+                btnUpdateQuantity.Enabled = false;
                 btnRemoveItem.Enabled = false;
 
                 txtCustomer.ReadOnly = true;
@@ -756,6 +813,7 @@ namespace DesiZaika
             }
         }
 
+        // Open order history
         private void btnHistory_Click(object? sender, EventArgs e)
         {
             using OrderHistoryForm historyForm =

@@ -1,4 +1,4 @@
-﻿
+﻿using Font = System.Drawing.Font;
 namespace DesiZaika
 {
     partial class BillingForm
@@ -26,6 +26,7 @@ namespace DesiZaika
         private DataGridView dgvOrderItems;
 
         private Button btnAddItem;
+        private Button btnUpdateQuantity;
         private Button btnRemoveItem;
         private Button btnCalculate;
         private Button btnReceipt;
@@ -68,6 +69,7 @@ namespace DesiZaika
             dgvOrderItems = new DataGridView();
 
             btnAddItem = new Button();
+            btnUpdateQuantity = new Button();
             btnRemoveItem = new Button();
             btnCalculate = new Button();
             btnReceipt = new Button();
@@ -133,35 +135,46 @@ namespace DesiZaika
             lblFoodItem.ForeColor = Color.DarkGreen;
 
             cmbFoodItems.Location = new Point(40, 170);
-            cmbFoodItems.Size = new Size(340, 30);
+            cmbFoodItems.Size = new Size(300, 30);
             cmbFoodItems.DropDownStyle =
                 ComboBoxStyle.DropDownList;
 
             // Quantity
             lblQuantity.Text = "Quantity:";
-            lblQuantity.Location = new Point(400, 145);
+            lblQuantity.Location = new Point(360, 145);
             lblQuantity.AutoSize = true;
             lblQuantity.ForeColor = Color.DarkGreen;
 
-            nudQuantity.Location = new Point(400, 170);
-            nudQuantity.Size = new Size(90, 30);
+            nudQuantity.Location = new Point(360, 170);
+            nudQuantity.Size = new Size(80, 30);
             nudQuantity.Minimum = 1;
             nudQuantity.Maximum = 100;
             nudQuantity.Value = 1;
 
             // Add item button
             btnAddItem.Text = "Add Item";
-            btnAddItem.Location = new Point(510, 165);
-            btnAddItem.Size = new Size(150, 38);
+            btnAddItem.Location = new Point(455, 165);
+            btnAddItem.Size = new Size(110, 38);
             btnAddItem.BackColor = Color.FromArgb(18, 62, 50);
             btnAddItem.ForeColor = Color.White;
             btnAddItem.FlatStyle = FlatStyle.Flat;
             btnAddItem.Cursor = Cursors.Hand;
 
+            // Update quantity button
+            btnUpdateQuantity.Name = "btnUpdateQuantity";
+            btnUpdateQuantity.Text = "Update Quantity";
+            btnUpdateQuantity.Location = new Point(575, 165);
+            btnUpdateQuantity.Size = new Size(145, 38);
+            btnUpdateQuantity.BackColor = Color.FromArgb(18, 62, 50);
+            btnUpdateQuantity.ForeColor = Color.White;
+            btnUpdateQuantity.FlatStyle = FlatStyle.Flat;
+            btnUpdateQuantity.Cursor = Cursors.Hand;
+            btnUpdateQuantity.Font = new Font("Segoe UI", 9F);
+
             // Remove item button
             btnRemoveItem.Text = "Remove Item";
-            btnRemoveItem.Location = new Point(680, 165);
-            btnRemoveItem.Size = new Size(170, 38);
+            btnRemoveItem.Location = new Point(730, 165);
+            btnRemoveItem.Size = new Size(120, 38);
             btnRemoveItem.BackColor = Color.FromArgb(150, 63, 55);
             btnRemoveItem.ForeColor = Color.White;
             btnRemoveItem.FlatStyle = FlatStyle.Flat;
@@ -288,6 +301,7 @@ namespace DesiZaika
                 lblQuantity,
                 nudQuantity,
                 btnAddItem,
+                btnUpdateQuantity,
                 btnRemoveItem,
                 dgvOrderItems,
                 lblSubtotal,
